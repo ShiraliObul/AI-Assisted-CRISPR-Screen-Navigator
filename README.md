@@ -5,7 +5,7 @@ Interactive Shiny app for exploring gene- and sgRNA-level results from the GSE30
 
 ## Open the app
 
-[Launch the deployed Shiny app](https://t2hxvm-shirali-obul.shinyapps.io/my_app/).
+[Launch the deployed Shiny app](https://01a2c0c5-f2ee-0a9c-b8b0-a76cc68e3280.share.connect.posit.cloud).
 
 ## Run locally
 
