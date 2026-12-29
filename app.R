@@ -285,6 +285,8 @@ server = function(input, output, session) {
   # NEW: CONNECT TO AGNO AI
   # =========================
   
+  AI_API_URL <- "https://crispr-screens-shinyapp-explorer-1.onrender.com"
+  
   agent_response = eventReactive(input$ask_agent, {
     
     req(input$agent_question)
@@ -292,7 +294,7 @@ server = function(input, output, session) {
     tryCatch({
       
       response = httr2::request(
-        "http://127.0.0.1:8000/ask"
+        paste0(AI_API_URL, "/ask")
       ) |>
         httr2::req_method("POST") |>
         httr2::req_body_json(
@@ -309,10 +311,11 @@ server = function(input, output, session) {
       
       paste(
         "Could not connect to the AI backend.",
-        "Make sure your Python FastAPI server is running.",
+        "Please check your deployed Python FastAPI server.",
         "Error:",
         conditionMessage(e)
       )
+      
     })
     
   }, ignoreInit = TRUE)
@@ -324,9 +327,11 @@ server = function(input, output, session) {
     req(agent_response())
     
     agent_response()
+    
   })
   
 }
+
 
 
 # Run application
